@@ -1,0 +1,61 @@
+SELECT
+    u.id_usuario,
+    u.nome AS paciente_nome,
+    u.email,
+    u.cpf,
+    u.tipo_usuario,
+    u.data_cadastro,
+    u.status,
+
+    t.id_ticket,
+    t.prioridade,
+    t.status AS status_ticket,
+    t.data_entrada,
+    t.data_chamada,
+    t.data_atendimento,
+
+    h.id_hospital,
+    h.nome AS hospital_nome,
+    h.cidade,
+    h.estado,
+    h.capacidade_atendimento,
+    h.status,
+
+    s.id_setor,
+    s.nome_setor,
+
+    a.id_atendimento,
+    a.tempo_atendimento_min,
+    a.classificacao_risco,
+    a.status,
+
+    tr.id_triagem,
+    tr.ticket_id,
+    tr.classificacao_ia,
+    tr.setor_sugerido,
+    tr.data_triagem,
+
+    f.id_feedback,
+    f.nota,
+    f.comentario,
+    f.data_feedback
+
+FROM `projetosuavez.fato.tickets` t
+
+LEFT JOIN `projetosuavez.fato.usuarios` u
+    ON t.usuario_id = u.id_usuario
+
+LEFT JOIN `projetosuavez.fato.hospitais` h
+    ON t.hospital_id = h.id_hospital
+
+LEFT JOIN `projetosuavez.fato.setores` s
+    ON t.setor_id = s.id_setor
+
+LEFT JOIN `projetosuavez.fato.atendimentos` a
+    ON t.id_ticket = a.ticket_id
+
+LEFT JOIN `projetosuavez.fato.triagem_ia` tr
+    ON t.id_ticket = tr.ticket_id
+
+LEFT JOIN `projetosuavez.fato.feedbacks` f
+    ON t.id_ticket = f.ticket_id
